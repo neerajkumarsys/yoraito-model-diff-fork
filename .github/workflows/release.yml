@@ -51,6 +51,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "npm ci failed for desktop." }
 
       - name: Build the app (web interface, Python engine, Electron installer, checksum)
+        env:
+          # Optional. An OpenRouter key bundled into the installer so the AI assistant works without asking users for a key.
+          # Anyone with the installer can extract it: use a dedicated key with a spending limit (docs/DESKTOP.md).
+          # Not set (or a build from a fork): the app is built without a key and users enter their own.
+          YORAITO_BUNDLED_OPENROUTER_KEY: ${{ secrets.YORAITO_OPENROUTER_API_KEY }}
         run: uv run --no-sync python desktop/build_desktop.py
 
       - name: Smoke test the engine we just built
